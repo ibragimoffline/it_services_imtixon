@@ -1,0 +1,26 @@
+{% extends 'itservices/base.html' %}
+
+{% block content %}
+<h1>Xizmatlar</h1>
+
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>{{ service.title }}</h5>
+                <p>{{ service.description|truncatewords:15 }}</p>
+                <p><strong>Narx:</strong> {{ service.price }}</p>
+                <p><strong>Kategoriya:</strong> {{ service.category.name }}</p>
+
+                <a href="{% url 'service_detail' service.id %}" class="btn btn-primary btn-sm">Batafsil</a>
+                <a href="{% url 'service_update' service.id %}" class="btn btn-warning btn-sm">Tahrirlash</a>
+                <a href="{% url 'service_delete' service.id %}" class="btn btn-danger btn-sm">O'chirish</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p>Xizmatlar mavjud emas</p>
+    {% endfor %}
+</div>
+{% endblock %}

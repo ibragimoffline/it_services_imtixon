@@ -1,0 +1,17 @@
+{% extends 'itservices/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1>{{ service.title }}</h1>
+        <p><strong>Tavsif:</strong> {{ service.description }}</p>
+        <p><strong>Narx:</strong> {{ service.price }}</p>
+        <p><strong>Kategoriya:</strong> {{ service.category.name }}</p>
+        <p><strong>Qo'shildi:</strong> {{ service.created_at }}</p>
+
+        <a href="{% url 'service_update' service.id %}" class="btn btn-warning">Tahrirlash</a>
+        <a href="{% url 'service_delete' service.id %}" class="btn btn-danger">O'chirish</a>
+        <a href="{% url 'service_list' %}" class="btn btn-secondary">Orqaga</a>
+    </div>
+</div>
+{% endblock %}

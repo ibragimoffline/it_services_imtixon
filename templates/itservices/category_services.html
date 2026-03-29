@@ -1,0 +1,25 @@
+{% extends 'itservices/base.html' %}
+
+{% block content %}
+<h1>{{ category.name }} kategoriyasidagi xizmatlar</h1>
+<p>{{ category.description }}</p>
+
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>{{ service.title }}</h5>
+                <p>{{ service.description|truncatewords:15 }}</p>
+                <p><strong>Narx:</strong> {{ service.price }}</p>
+                <a href="{% url 'service_detail' service.id %}" class="btn btn-primary">Batafsil</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p>Xizmatlar yo‘q.</p>
+    {% endfor %}
+</div>
+
+<a href="{% url 'home' %}" class="btn btn-secondary">Bosh sahifa</a>
+{% endblock %}

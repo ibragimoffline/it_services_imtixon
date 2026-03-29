@@ -1,0 +1,15 @@
+{% extends 'itservices/base.html' %}
+
+{% block content %}
+<h1>Kategoriya o'chirish</h1>
+
+<div class="alert alert-danger">
+    Rostdan ham <strong>{{ category.name }}</strong> kategoriyasini o'chirmoqchimisiz?
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Ha</button>
+    <a href="{% url 'category_list' %}" class="btn btn-secondary">Yo'q</a>
+</form>
+{% endblock %}

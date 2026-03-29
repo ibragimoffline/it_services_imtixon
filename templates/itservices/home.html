@@ -1,0 +1,34 @@
+{% extends 'itservices/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">IT Services Platform</h1>
+
+<h3>Kategoriyalar</h3>
+<div class="mb-4">
+    {% for category in categories %}
+        <a href="{% url 'category_services' category.id %}" class="btn btn-outline-secondary mb-2">
+            {{ category.name }}
+        </a>
+    {% empty %}
+        <p>Kategoriyalar mavjud emas</p>
+    {% endfor %}
+</div>
+
+<h3>Barcha xizmatlar</h3>
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ service.title }}</h5>
+                <p class="card-text"><strong>Narx:</strong> {{ service.price }}</p>
+                <p class="card-text"><strong>Kategoriya:</strong> {{ service.category.name }}</p>
+                <a href="{% url 'service_detail' service.id %}" class="btn btn-primary">Detail</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p>Xizmatlar hali qo'shilmagan</p>
+    {% endfor %}
+</div>
+{% endblock %}
